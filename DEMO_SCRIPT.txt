@@ -1,0 +1,34 @@
+[0:00 — HOOK]
+Hello everyone. Today I am excited to show you the Study Companion, a secure personal academic concierge designed to take the stress out of study planning, content summarization, and revision. If you have ever felt overwhelmed by a heavy syllabus or spent hours manually writing out flashcards, this agent is built for you.
+
+[0:20 — WHAT IT IS]
+The Study Companion is built on the Google Agent Development Kit 2.0 framework under the Concierge Agents track. It acts as an intelligent assistant that coordinates scheduling logistics and study aid creation, using a secure multi-agent workflow that incorporates real-time human-in-the-loop validation.
+
+[0:40 — SHOW THE BANNER]
+(show assets/cover_page_banner.png)
+As you can see on our cover banner, Study Companion is secure, intelligent, and automated. It leverages three core pillars: an ADK 2.0 multi-agent collaboration backend, a local Model Context Protocol or MCP server for domain-specific tools, and a strict upfront security checkpoint to preserve academic integrity.
+
+[1:00 — ARCHITECTURE]
+(show assets/architecture_diagram.png)
+Let's take a look at the system architecture. When a user submits a query, it first hits our Security Checkpoint. This node handles PII scrubbing—redacting sensitive data like emails and phone numbers—and performs prompt injection and cheating detection.
+If the query attempts exam cheating, it is routed to the Security Violation Handler and blocked.
+If it is safe, it routes to the orchestrator agent, which delegates the request.
+If the user asks for a study plan, it calls the study_planner agent.
+If the user asks for summaries or flashcards, it calls the content_summarizer agent.
+Both agents connect to our custom local MCP Server, which exposes tools like calculate_study_hours, search_web_resources, and format_markdown_flashcards.
+After generating the output, the orchestrator routes to the Human Review node, pausing the workflow to request human feedback before displaying the final results.
+
+[2:00 — LIVE DEMO]
+(switch to playground at localhost:18081)
+Let's run a live demo. We will paste this query in: "Create a study plan for Calculus starting 2026-07-05 and ending 2026-08-02, difficulty medium."
+(pause)
+As we submit it, the backend runs the security check, routes safe input to the orchestrator, and calls the study_planner agent. Under the hood, the planner requests total and daily hours from the calculate_study_hours MCP tool and maps them into a 4-week timeline.
+(pause)
+Now, look at the screen: the workflow has paused at our human review node. It asks: "Do you approve this draft? Reply 'yes' to finalize, or tell me what changes to make."
+If we type "yes", it completes the run and prints the final output. If we request changes—like "make it 3 days a week instead"—it loops back, instructs the planner to revise the draft, and returns a new version for our approval.
+
+[3:00 — SECURITY & MCP]
+This workflow highlights our security checkpoint, which detects cheating attempts like "help me hack my grades" and blocks them instantly. Our local MCP tools also ensure the agent generates highly accurate calculations and formatted markdown flashcards directly within the conversation window.
+
+[3:30 — IMPACT / CLOSE]
+By automating syllabus mapping and flashcard creation securely, Study Companion saves students hours of manual logistics while upholding strict academic integrity. Thank you for your time!
